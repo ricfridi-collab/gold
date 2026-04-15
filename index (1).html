@@ -11,16 +11,39 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css">
-
     <style>
         :root {
             --vert-bouteille: #004d40; 
+            --vert-light: #00796b;
             --gold: #D4AF37; 
+            --gold-light: #F4C430;
             --black: #0a0a0a;
+            --text-color: #e0e0e0;
+            --glass-bg: rgba(0, 77, 64, 0.9);
         }
 
-        /* تنسيقات شاشة التفعيل */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Reem Kufi', sans-serif;
+            background-color: var(--black);
+            background-image: 
+                radial-gradient(circle at 50% 50%, #112e2a 0%, #000000 100%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 20px;
+        }
+
+        /* --- Activation Screen Styles --- */
         #activation-screen {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -60,8 +83,258 @@
 
         .loading-spinner { display: none; margin-top: 15px; color: var(--gold); }
         
-        /* إخفاء المحتوى الرئيسي حتى يتم التحقق */
+        /* Hide main content initially */
         #main-content { display: none; }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 15px 10px;
+            border-bottom: 2px solid var(--gold);
+            background: rgba(10, 10, 10, 0.9);
+        }
+
+        .main-title {
+            font-family: 'Amiri', serif;
+            color: var(--gold);
+            font-size: 1.6rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .signature {
+            font-family: 'Cinzel Decorative', cursive; 
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        /* --- Countdown --- */
+        .countdown-container {
+            background: linear-gradient(45deg, #1a1a1a, #00332a);
+            padding: 10px;
+            margin: 10px auto;
+            width: 95%;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .time-unit span { font-size: 0.7rem; color: var(--vert-light); }
+
+        /* --- Problems Section (Icon Grid) --- */
+        .problems-section {
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            margin: 10px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 5px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .problem-card {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 15px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+        }
+
+        .problem-card i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .problem-card span {
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        .problem-card:active {
+            transform: scale(0.95);
+            background: var(--gold);
+        }
+        .problem-card:active i, .problem-card:active span {
+            color: #000;
+        }
+
+        /* Advice Display Box */
+        .advice-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* --- Exam Section --- */
+        .exam-section {
+            padding: 10px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        select {
+            flex: 1;
+            padding: 10px;
+            background: #111;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .btn-main {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cinzel Decorative', cursive;
+        }
+
+        .exam-paper {
+            background: #f4f4f4;
+            color: #000;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Times New Roman', serif;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            min-height: 300px;
+            position: relative;
+            border: 2px solid #ccc;
+        }
+
+        .exam-paper::before {
+            content: "BEM Simulation 2026";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #000;
+            color: var(--gold);
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            border: 1px solid var(--gold);
+        }
+
+        .q-block {
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #999;
+            padding-bottom: 10px;
+        }
+        .q-block h4 { color: #004d40; margin-bottom: 5px; }
+        .q-block small { color: #555; font-style: italic; }
+
+        .ans-box {
+            width: 100%;
+            min-height: 50px;
+            border: 1px solid #aaa;
+            padding: 5px;
+            background: #fff;
+            margin-top: 5px;
+            font-family: inherit;
+        }
+
+        .eval-area {
+            background: #111;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--gold);
+            display: none;
+        }
+        .eval-area label { color: var(--gold); display: block; margin-bottom: 5px; }
+        .eval-area textarea { width: 100%; background: #222; color: #fff; border: 1px solid #444; padding: 8px; }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--gold);
+            color: #000;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 10001;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 380px) {
+            .icon-grid { grid-template-columns: repeat(2, 1fr); }
+            .problem-card { height: 90px; }
+            .problem-card i { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -118,7 +391,8 @@
                     <option value="french">اللغة الفرنسية</option>
                     <option value="english">اللغة الإنجليزية</option>
                     <option value="arabic">اللغة العربية</option>
-                    <option value="history">الاجتماعيات</option>
+                    <option value="history">الاجتماعيات (تاريخ)</option>
+                    <option value="geography">الاجتماعيات (جغرافيا)</option>
                 </select>
                 <button class="btn-main" onclick="generateExam()">توليد الامتحان</button>
             </div>
@@ -142,20 +416,23 @@
         </section>
     </div>
 
+    <!-- Toast Container -->
+    <div id="toast"></div>
+
     <script>
         const API_URL = "https://sheetdb.io/api/v1/t3mym6k81l33y";
 
-        // التحقق عند فتح الصفحة
+        // --- 1. Activation Logic ---
         window.onload = function() {
             if (localStorage.getItem('app_activated_securely') === 'true') {
                 showMainContent();
             }
+            startCountdown();
         };
 
-        // توليد بصمة فريدة للجهاز (Fingerprint)
         function generateDeviceFingerprint() {
-            const info = navigator.userAgent + screen.width + navigator.language;
-            return btoa(info).slice(0, 20); // رمز فريد يعتمد على مواصفات الجهاز
+            const info = navigator.userAgent + screen.width + screen.height + navigator.language;
+            return btoa(info).slice(0, 20); 
         }
 
         async function validateAndLock() {
@@ -172,7 +449,6 @@
             spinner.style.display = "block";
 
             try {
-                // 1. البحث عن الكود في SheetDB
                 const response = await fetch(`${API_URL}/search?code=${codeInput}`);
                 const data = await response.json();
                 
@@ -180,16 +456,12 @@
                     const record = data[0];
                     const currentDeviceID = generateDeviceFingerprint();
 
-                    // 2. معالجة أكواد المسؤول (Admin)
                     if (codeInput.includes("MASTER-2026") || codeInput.includes("ROOT-88")) {
                         grantAccess();
                         return;
                     }
 
-                    // 3. التحقق: هل الكود جديد (غير مستخدم)؟
                     if (!record.status || record.status === "" || record.status === "active") {
-                        
-                        // قفل الكود على هذا الجهاز فوراً (تحديث الحقل status ببصمة الجهاز)
                         const lockResponse = await fetch(`${API_URL}/code/${codeInput}`, {
                             method: 'PATCH',
                             headers: { 'Content-Type': 'application/json' },
@@ -202,12 +474,10 @@
                             errorMsg.innerText = "فشل تسجيل الجهاز في القاعدة.";
                         }
                     } 
-                    // 4. التحقق: هل هذا هو نفس الجهاز الذي فعل الكود أول مرة؟
                     else if (record.status === currentDeviceID) {
                         grantAccess();
                     } 
                     else {
-                        // الكود مستخدم من قبل جهاز آخر
                         errorMsg.innerText = "خطأ: هذا الكود مفعل مسبقاً على جهاز آخر!";
                     }
                 } else {
@@ -228,10 +498,292 @@
         function showMainContent() {
             document.getElementById('activation-screen').style.display = 'none';
             document.getElementById('main-content').style.display = 'block';
-            // إذا كان هناك دوال تحتاج تشغيل عند البدء في script.js يمكن استدعاؤها هنا
+        }
+
+        // --- 2. Countdown Logic ---
+        function startCountdown() {
+            setInterval(() => {
+                const now = new Date().getTime();
+                const target = new Date("May 21, 2026 08:00:00").getTime();
+                const diff = target - now;
+                
+                if(diff > 0) {
+                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    document.getElementById('countdown').innerHTML = 
+                        `<div class="time-unit">${d} <span>يوم</span></div>
+                         <div class="time-unit">${h} <span>ساعة</span></div>
+                         <div class="time-unit">${m} <span>دقيقة</span></div>`;
+                } else {
+                    document.getElementById('countdown').innerHTML = "<div>بدأت الامتحانات!</div>";
+                }
+            }, 1000);
+        }
+
+        // --- 3. Notifications (Toast) ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // --- 4. Problems & Advice ---
+        const adviceDB = {
+            stress: "🧘 <b>حل القلق:</b><br>خذ نفساً عميقاً ببطء، وتخيل نفسك وأنت تتسلم ورقة النجاح. التخيل الإيجابي يقلل هرمون التوتر.",
+            focus: "🎯 <b>حل التشتت:</b><br>1. ابدأ بالأصعب قبل أن يتعب عقلك.<br>2. ضع هاتفك بعيداً.<br>3. استخدم تقنية البومودورو.",
+            forget: "🧠 <b>حل النسيان:</b><br>1. المراجعة قبل النوم هي الأقوى.<br>2. لا تحفظ بدون فهم، الفهم هو الذاكرة.",
+            lazy: "🔋 <b>حل الكسل:</b><br>لا تنتظر الدافع، ابدأ العمل لمدة 5 دقائق فقط. بمجرد البدء، سيستمر عقلك تلقائياً.",
+            time: "⏳ <b>حل الوقت:</b><br>قسم برنامجك إلى وحدات صغيرة. خصص وقتاً للراحة والترفيه أيضاً.",
+            fear: "🛡️ <b>حل الخوف:</b><br>الخوف من المجهول هو العدو. أنت درست بجد. تذكر آيات الله في التوكل."
+        };
+
+        function showAdvice(key) {
+            const box = document.getElementById('adviceDisplay');
+            box.innerHTML = adviceDB[key];
+            box.style.borderColor = "#fff";
+            setTimeout(() => { box.style.borderColor = "var(--gold)"; }, 300);
+        }
+
+        // --- 5. Question Bank (Compactified for this file) ---
+        // Note: Includes Math, Science, Physics, Islamic, Civic, French, English, Arabic, History, Geography
+        const questionBank = {
+          math: [
+            {q:"أوجد PGCD للعددين 105 و 45", h:"استعمل خوارزمية إقليدس"},
+            {q:"هل العددين 14 و 15 أوليان فيما بينهما؟", h:"تحقق إذا كان الـ PGCD يساوي 1"},
+            {q:"اكتب الكسر 120/48 على شكل كسر غير قابل للاختزال", h:"اقسم البسط والمقام على PGCD"},
+            {q:"اكتب √50 على شكل a√2", h:"50 تساوي 25 في 2"},
+            {q:"حل المعادلة: x² = 25", h:"لها حلان: موجب وسالب"},
+            {q:"انشر وبسّط: (x + 3)²", h:"مربع مجموع (متطابقة 1)"},
+            {q:"حل المعادلة: 2x + 5 = 13", h:"عزل المتغير x"},
+            {q:"حل الجملة: x + y = 10 و x - y = 2", h:"طريقة الجمع"},
+            {q:"ما هو ميل المستقيم y = -3x + 5؟", h:"هو المعامل -3"},
+            {q:"احسب الوسط الحسابي للأعداد: 4, 8, 12", h:"المجموع على العدد"},
+            {q:"احسب الطول AC في مثلث قائم (AB=3, BC=4)", h:"فيثاغورس: AC² = AB² + BC²"},
+            {q:"ما هي طبيعة مثلث أطواله 6, 8, 10؟", h:"قائم (فيثاغورس العكسية)"},
+            {q:"في خاصية طالس، إذا كان (AB)//(CD)، فما النسبة؟", h:"OA/OC = OB/OD"},
+            {q:"احسب مساحة دائرة نصف قطرها r=7", h:"π × r²"},
+            {q:"احسب حجم مكعب طول ضلعه 3cm؟", h:"الضلع³"},
+            {q:"أوجد PGCD(12, 18)", h:"القاسم هو 6"},
+            {q:"انشر: (2x - 1)²", h:"4x² - 4x + 1"},
+            {q:"ما هو مكمل زاوية 30 إلى 90؟", h:"60 درجة"},
+            {q:"احسب: 10% من 200", h:"تساوي 20"},
+            {q:"صورة 10 بالدالة f(x)=x²", h:"تساوي 100"}
+          ],
+          science: [
+            {q:"ما هو الإنزيم الموجود في اللعاب؟", h:"الأميلاز اللعابي"},
+            {q:"ماذا ينتج عن هضم النشاء في الفم؟", h:"سكر شعير (مالتوز)"},
+            {q:"ما هو دور المعدة في هضم البروتينات؟", h:"إنزيم البروتياز 1 (الببسين)"},
+            {q:"ما هي نواتج هضم الدسم (الليپيدات)؟", h:"أحماض دسمة + غليسيرول"},
+            {q:"ما هو دور الصفراء (Bile)؟", h:"استحلاب الدسم"},
+            {q:"ما هو المعنى البيولوجي للهضم؟", h:"تبسيط جزيئي للمغذيات"},
+            {q:"كيف يتم الكشف عن النشاء؟", h:"بماء اليود (لون أزرق بنفسجي)"},
+            {q:"ما هي وظيفة كريات الدم الحمراء؟", h:"نقل الغازات التنفسية"},
+            {q:"ما هي الصبغة التي تعطي الدم لونه الأحمر؟", h:"الهيموغلوبين"},
+            {q:"ما هو دور الكبد في الدورة الدموية؟", h:"تنظيم نسبة السكر"},
+            {q:"ما هي مكونات الجملة العصبية المركزية؟", h:"الدماغ والنخاع الشوكي"},
+            {q:"ما هو دور المستقبل الحسي؟", h:"استقبال التنبيهات الخارجية"},
+            {q:"ما هي طبيعة الرسالة العصبية؟", h:"إشارات كهربائية"},
+            {q:"ما هو الفعل الإرادي؟", h:"نشاط عصبي ناتج عن رغبة الشخص"},
+            {q:"ما هو المركز العصبي للمنعكس الشوكي؟", h:"النخاع الشوكي"},
+            {q:"ما هو التفاعل الالتهابي؟", h:"استجابة مناعية لا نوعية محلية"},
+            {q:"ما هي عملية البلعمة؟", h:"إحاطة الميكروب وهضمه"},
+            {q:"ما هو الجسم المضاد (Antibody)؟", h:"بروتين ينتج للقضاء على مولد ضد"},
+            {q:"ما هو اللقاح (Vaccine)؟", h:"ميكروب وهن يحفز الذاكرة المناعية"},
+            {q:"أين تقع المعلومات الوراثية؟", h:"في نواة الخلية"}
+          ],
+          physics: [
+            {q:"ما هي وحدة الشحنة الكهربائية؟", h:"الكولوم (C)"},
+            {q:"ما هي شحنة الإلكترون؟", h:"-1.6 × 10^-19 كولوم"},
+            {q:"ما هو التيار الذي نتحصل عليه من المغناطيس والوشيعة؟", h:"تيار متناوب (AC)"},
+            {q:"ما هي وحدة التواتر (التردد)؟", h:"الهرتز (Hz)"},
+            {q:"ما هو دور المنصهرة (Fusible)؟", h:"حماية الأجهزة من الدارات المستقصرة"},
+            {q:"ما هو لون سلك الطور في الترميز العالمي؟", h:"الأحمر أو البني"},
+            {q:"ما هو دور السلك الأرضي؟", h:"حماية الأشخاص من الصعق الكهربائي"},
+            {q:"ما هي ظاهرة التحريد الكهرومغناطيسي؟", h:"توليد تيار بتحريك مغناطيس"},
+            {q:"ما هي الشاردة؟", h:"ذرة فقدت أو اكتسبت إلكتروناً"},
+            {q:"بماذا نكشف عن شوارد الكلور (Cl-)؟", h:"نترات الفضة (راسب أبيض)"},
+            {q:"بماذا نكشف عن غاز ثنائي أكسيد الكربون؟", h:"رائق الكلس (يتعكر)"},
+            {q:"ما هو الغاز الذي يحدث فرقعة مع لهب؟", h:"غاز الهيدروجين (H2)"},
+            {q:"ما هو مبدأ انحفاظ الكتلة؟", h:"كتلة المتفاعلات = كتلة النواتج"},
+            {q:"ما هو قانون الثقل؟", h:"P = m × g"},
+            {q:"ما هي وحدة القوة؟", h:"النيوتن (N)"},
+            {q:"ما هي دافعة أرخميدس (Fa)؟", h:"قوة يدفع بها السائل الأجسام للأعلى"},
+            {q:"متى يطفو جسم فوق سطح سائل؟", h:"إذا كان ثقله أصغر من الدافعة"},
+            {q:"ما هو قانون الانعكاس الثاني؟", h:"زاوية الورود = زاوية الانعكاس"},
+            {q:"ما هي العدسة المجمعة؟", h:"حوافها رقيقة ووسطها سميك"},
+            {q:"ما هي العدسة المفرقة؟", h:"حوافها سميكة ووسطها رقيق"}
+          ],
+          islamic: [
+            {q:"ما هو النبأ العظيم في سورة النبأ؟", h:"يوم القيامة والبعث"},
+            {q:"شرح حديث (الدين النصيحة).", h:"النصيحة لله ولرسوله ولأئمة المسلمين"},
+            {q:"ما هي ثمرات صلة الرحم؟", h:"بسط الرزق وطول العمر"},
+            {q:"ما معنى 'الاستقامة'؟", h:"لزوم طاعة الله ظاهراً وباطناً"},
+            {q:"ما هي أركان الإيمان الستة؟", h:"الله، الملائكة، الكتب، الرسل، اليوم الآخر، القدر"},
+            {q:"ما هو الإيمان بالملائكة؟", h:"التصديق بوجودهم وأنهم عباد مكرمون"},
+            {q:"ما هو الإيمان بالكتب السماوية؟", h:"التصديق بأن الله أنزل كتباً على رسله"},
+            {q:"ما هو الإيمان بالرسل؟", h:"التصديق بأن الله اختار رجالاً للوحي"},
+            {q:"ما هو الإيمان باليوم الآخر؟", h:"التصديق بالبعث بعد الموت والحساب"},
+            {q:"ما هو الحج؟", h:"قصد بيت الله لأداء مناسك محددة"},
+            {q:"ما هي أركان الحج؟", h:"الإحرام، الوقوف بعرفة، طواف الإفاضة، السعي"},
+            {q:"ما هو حكم العيدين؟", h:"سنة مؤكدة"},
+            {q:"متى وقعت غزوة بدر؟", h:"17 رمضان سنة 2 هـ"},
+            {q:"ما سبب هزيمة المسلمين في أحد؟", h:"مخالفة الرماة لأمر النبي"},
+            {q:"ما هي الوصية الجامعة في حجة الوداع؟", h:"حرمة الدماء والأموال"}
+          ],
+          civic: [
+            {q:"عرف الصلح القضائي", h:"إنهاء النزاع ودياً بمساعدة القاضي"},
+            {q:"ما هي الوساطة الاجتماعية؟", h:"لجوء المتخاصمين لشخص محايد لحل النزاع"},
+            {q:"عرف القضاء", h:"مجموع المحاكم التي تفصل في النزاعات"},
+            {q:"مما يتكون الهيكل القضاء المدني؟", h:"المحاكم الابتدائية، المجالس القضائية، المحكمة العليا"},
+            {q:"ما هو القضاء الإداري؟", h:"يفصل في النزاعات التي تكون الدولة طرفاً فيها"},
+            {q:"عرف الحزب السياسي", h:"تنظيم سياسي يسعى للوصول إلى السلطة سلمياً"},
+            {q:"عرف النقابة", h:"تنظيم يضم عمال المهنة الواحدة للدفاع عن مصالحهم"},
+            {q:"ما هو الإضراب؟", h:"توقف مؤقت عن العمل وسيلة للضغط"},
+            {q:"عرف الجمعيات", h:"تنظيمات تطوعية غير ربحية تخدم الصالح العام"},
+            {q:"عرف الدستور", h:"القانون الأعلى للدولة"},
+            {q:"ما هي السلطات الثلاث في الدولة؟", h:"التشريفية، التشريعية، والقضائية"},
+            {q:"عرف الإعلان العالمي لحقوق الإنسان", h:"وثيقة دولية أقرتها الأمم المتحدة"},
+            {q:"ما هي 'اتفاقية حقوق الطفل'؟", h:"معاهدة دولية تحمي الأطفال"},
+            {q:"عرف 'اللجان الدولية للصليب الأحمر'؟", h:"منظمة إنسانية عالمية"},
+            {q:"ما هو 'القانون الدولي الإنساني'؟", h:"قواعد تحمي ضحايا النزاعات"}
+          ],
+          french: [
+            {q:"Quel est le synonyme de 'Magnifique' ?", h:"Beau, splendide"},
+            {q:"Trouvez l'antonyme de 'Pollution'.", h:"Propreté, pureté"},
+            {q:"Que signifie 'Biodiversité' ?", h:"La variété des espèces vivantes"},
+            {q:"Identifiez le sujet : 'Les touristes visitent Tipaza'.", h:"Les touristes"},
+            {q:"Quelle est la fonction de 'à Alger' dans 'Il va à Alger' ?", h:"C.C de Lieu"},
+            {q:"Quel est le rapport exprimé par 'parce que' ?", h:"La cause"},
+            {q:"Transformez à la forme passive : 'Le chat mange la souris'.", h:"La souris est mangée par le chat"},
+            {q:"Conjuguez 'Être' au présent (Nous).", h:"Nous sommes"},
+            {q:"Conjuguez 'Avoir' au présent (Ils).", h:"Ils ont"},
+            {q:"Conjuguez 'Finir' au présent (Je).", h:"Je finis"},
+            {q:"Conjuguez 'Aller' au présent (Vous).", h:"Vous allez"},
+            {q:"Quel est l'imparfait de 'Être' (Il) ?", h:"Il était"},
+            {q:"Conjuguez 'Marcher' au futur simple (Je).", h:"Je marcherai"},
+            {q:"Quel est le passé composé de 'Tomber' (Elle) ?", h:"Elle est tombée"},
+            {q:"Quel est le subjonctif présent de 'Être' (Tu) ?", h:"Que tu sois"}
+          ],
+          english: [
+            {q:"What is the synonym of 'Famous'?", h:"Well-known, celebrated"},
+            {q:"What is the antonym of 'Success'?", h:"Failure"},
+            {q:"Form the opposite of 'Honest' using a prefix.", h:"Dishonest"},
+            {q:"Complete: 'I ___ (be) a student.'", h:"am"},
+            {q:"Complete: 'She ___ (like) English.'", h:"likes"},
+            {q:"Past simple of: 'Visit, Clean, Watch'", h:"Visited, Cleaned, Watched"},
+            {q:"Complete: 'He is ___ (tall) than his brother.'", h:"taller"},
+            {q:"Use 'Since' or 'For': 'I have lived here ___ 5 years.'", h:"for"},
+            {q:"Complete: 'If I study hard, I ___ (pass) the BEM.'", h:"will pass"},
+            {q:"Make it negative: 'I went to school.'", h:"I did not (didn't) go to school"},
+            {q:"Use 'Can': 'I ___ (speak) three languages.'", h:"can"},
+            {q:"Question for: 'He is 14 years old.'", h:"How old is he?"},
+            {q:"How do you ask for permission?", h:"Can I...? / May I...?"},
+            {q:"How do you give advice?", h:"You should... / If I were you..."},
+            {q:"How do you express likes?", h:"I like... / I love..."}
+          ],
+          arabic: [
+            {q:"أعرب 'الطلاب' في: (جاء الطلابُ).", h:"فاعل مرفوع بالضمة"},
+            {q:"ما إعراب الاسم بعد 'لولا'؟", h:"مبتدأ لخبر محذوف وجوباً"},
+            {q:"ما إعراب المعدود من 3 إلى 10؟", h:"مضاف إليه مجرور"},
+            {q:"أعرب 'نفسه' في: (حضر المدير نفسه).", h:"توكيد معنوي مرفوع"},
+            {q:"ما نوع 'لا' في: (لا تجذبْ)؟", h:"لا الناهية"},
+            {q:"ما هو التشبيه البليغ؟", h:"ما حذف منه الأداة ووجه الشبه"},
+            {q:"ما هي الاستعارة المكنية؟", h:"حذف المشبه به وترك قرينة"},
+            {q:"ما هو الطباق؟", h:"الجمع بين الكلمة وضدها"},
+            {q:"ما هو النمط الغالب على القصة؟", h:"النمط السردي"},
+            {q:"ما هو النمط المستخدم في الحجاج؟", h:"النمط الحجاجي"},
+            {q:"ما هي 'الإحالة'؟", h:"علاقة بين لفظين أحدهما يعود على الآخر"},
+            {q:"ما هي الحقول الدلالية؟", h:"مجموعة كلمات تنتمي لموضوع واحد"},
+            {q:"عرف 'المقال'؟", h:"قطعة نثرية محدودة الطول تعالج موضوعاً"},
+            {q:"ما هو 'التناص'؟", h:"تداخل نصوص مع نص الكاتب"}
+          ],
+          history: [
+            {q:"ما هي الوثيقة التاريخية؟", h:"مستندات معاصرة للتاريخ"},
+            {q:"متى سقطت العاصمة في يد الاحتلال؟", h:"5 جويلية 1830"},
+            {q:"من هو مؤسس الدولة الجزائرية الحديثة؟", h:"الأمير عبد القادر"},
+            {q:"ما هو قانون 'الأهالي' (لانديجينا)؟", h:"قانون تعسفي على الجزائريين"},
+            {q:"من هو رائد تيار الاستقلال؟", h:"مصالي الحاج"},
+            {q:"ما هو شعار جمعية العلماء المسلمين؟", h:"الجزائر وطننا، العربية لغتنا، الإسلام ديننا"},
+            {q:"متى وقعت مجازر 8 ماي 1945؟", h:"بعد نهاية الحرب العالمية الثانية"},
+            {q:"من هي مجموعة الستة (6)؟", h:"بن بولعيد، بن مهيدي، بيطاط، بوضياف، ديدوش، كريم"},
+            {q:"ما هي أهم نتائج مؤتمر الصومام؟", h:"تنظيم الثورة عسكرياً وإدارياً"},
+            {q:"متى بدأ وقف إطلاق النار؟", h:"19 مارس 1962"}
+          ],
+          geography: [
+            {q:"ما هي مساحة الجزائر؟", h:"2,381,741 كلم²"},
+            {q:"ما هو طول الساحل الجزائري؟", h:"1200 كلم"},
+            {q:"ما هي أعلى قمة في الجزائر؟", h:"قمة تاهات بالهقار (2918 م)"},
+            {q:"عرف 'الشبكة الهيدروغرافية'؟", h:"توزيع الأودية والمجاري المائية"},
+            {q:"أذكر أطول واد في الجزائر؟", h:"واد الشلف (700 كلم)"},
+            {q:"كم عدد سكان الجزائر تقريباً؟", h:"حوالي 46 مليون نسمة"},
+            {q:"ما هو 'النزوح الريفي'؟", h:"انتقال السكان من الريف إلى المدن"},
+            {q:"ما مساحة الأراضي الزراعية؟", h:"حوالي 8.4 مليون هكتار"},
+            {q:"أين يقع أكبر حقل للبترول؟", h:"حاسي مسعود"},
+            {q:"لماذا تتعرض الجزائر للزلازل؟", h:"لوقوع شمالها في منطقة تصادم الصفائح"}
+          ]
+        };
+
+        // --- 6. Exam Generator & Evaluation ---
+        function generateExam() {
+            const sub = document.getElementById('subjectSelect').value;
+            const cont = document.getElementById('examContainer');
+            const evalArea = document.getElementById('evaluationArea');
+            evalArea.style.display = 'none';
+
+            if(!questionBank[sub]) return;
+
+            // Random shuffle and pick 4 questions
+            const qList = questionBank[sub].sort(() => 0.5 - Math.random()).slice(0, 4);
+
+            let html = `<div class="exam-paper">
+                <h2 style="text-align:center; text-decoration:underline; margin-bottom:20px;">امتحان: ${getSubName(sub)}</h2>`;
+            
+            qList.forEach((item, i) => {
+                html += `
+                <div class="q-block">
+                    <h4>السؤال ${i+1}:</h4>
+                    <p>${item.q}</p>
+                    <small>تلميح: ${item.h}</small>
+                    <div class="ans-box" contenteditable="true"></div>
+                </div>`;
+            });
+
+            html += `</div><div style="text-align:center; margin-top:10px;">
+                <button class="btn-main" onclick="finishExam()">إنهاء وتقييم</button>
+            </div>`;
+
+            cont.innerHTML = html;
+            cont.style.opacity = 0;
+            setTimeout(() => cont.style.opacity = 1, 50);
+        }
+
+        function getSubName(key) {
+            const names = {
+                math:'الرياضيات', science:'العلوم الطبيعية', physics:'الفيزياء', 
+                islamic:'العلوم الإسلامية', civic:'التربية المدنية', french:'اللغة الفرنسية', 
+                english:'اللغة الإنجليزية', arabic:'اللغة العربية', 
+                history:'الاجتماعيات (تاريخ)', geography: 'الاجتماعيات (جغرافيا)'
+            };
+            return names[key];
+        }
+
+        function finishExam() {
+            document.getElementById('evaluationArea').style.display = 'block';
+            document.getElementById('evaluationArea').scrollIntoView({behavior:'smooth'});
+        }
+
+        function saveEval() {
+            const n = document.getElementById('notes').value;
+            if(n.trim() === "") { 
+                showToast("الرجاء كتابة ملاحظة أولاً"); 
+                return; 
+            }
+            showToast("تم حفظ تقريرك بنجاح! أنت مبدع.");
+            document.getElementById('notes').value = "";
+            document.getElementById('evaluationArea').style.display = 'none';
         }
     </script>
-
-    <script src="script.js"></script>
 </body>
 </html>
